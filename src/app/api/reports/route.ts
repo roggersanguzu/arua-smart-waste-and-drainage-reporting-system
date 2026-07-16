@@ -12,11 +12,19 @@ import { createLocalReport, findLocalReport, listLocalReports } from "@/lib/loca
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+function databaseRequiredResponse() {
+  return NextResponse.json(
+    { error: "Report storage is not configured. Set a valid MONGODB_URI in the hosting environment and redeploy." },
+    { status: 503 },
+  );
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const trackingCode = searchParams.get("trackingCode");
     if (!hasDatabaseConfig()) {
+      if (process.env.NODE_ENV === "production") return databaseRequiredResponse();
       if (trackingCode) { const report = await findLocalReport(trackingCode); if (!report) return NextResponse.json({ error: "Report not found" }, { status: 404 }); const { reporterPhone: _phone, reporterEmail: _email, reporter: _reporter, ...publicReport } = report; void _phone; void _email; void _reporter; return NextResponse.json({ data: publicReport }); }
       const session=await getSession();const mine=searchParams.get("mine")==="true";const reports = await listLocalReports(); const scoped=mine&&session?reports.filter(item=>item.reporter===session.userId):reports;return NextResponse.json({ data: scoped.map(({ reporterPhone: _phone, reporterEmail: _email, reporter: _reporter, ...item }) => { void _phone; void _email; void _reporter; return item; }) });
     }
@@ -53,7 +61,11 @@ export async function POST(request: Request) {
     const session = await getSession();
     const priority = calculatePriority(input);
     const slaHours = priority.band === "emergency" ? 4 : priority.band === "high" ? 12 : priority.band === "standard" ? 48 : 72;
-    if (!hasDatabaseConfig()) { const local = await createLocalReport(input,session?.userId); return NextResponse.json({ data: { trackingCode: local.trackingCode, status: local.status, priority: local.priority, slaDueAt: local.slaDueAt, storage: "local" } }, { status: 201 }); }
+    if (!hasDatabaseConfig()) {
+      if (process.env.NODE_ENV === "production") return databaseRequiredResponse();
+      const local = await createLocalReport(input,session?.userId);
+      return NextResponse.json({ data: { trackingCode: local.trackingCode, status: local.status, priority: local.priority, slaDueAt: local.slaDueAt, storage: "local" } }, { status: 201 });
+    }
     await connectToDatabase();
     const trackingCode = makeTrackingCode();
     const report = await Report.create({

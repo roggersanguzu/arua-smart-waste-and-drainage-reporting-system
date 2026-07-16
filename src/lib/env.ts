@@ -25,7 +25,15 @@ export function getServerEnv(): ServerEnv {
 export function hasDatabaseConfig() {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri) return false;
-  return !/[<>]|mongodb(?:\+srv)?:\/\/[^/]*(?:username|password|cluster)/i.test(uri);
+  if (/[<>]/.test(uri) || !/^mongodb(?:\+srv)?:\/\/[^\s/]+/i.test(uri)) return false;
+
+  const authority = uri.replace(/^mongodb(?:\+srv)?:\/\//i, "").split(/[/?#]/, 1)[0];
+  const credentials = authority.includes("@") ? authority.slice(0, authority.lastIndexOf("@")) : "";
+  const [username = "", password = ""] = credentials.split(":", 2).map((value) => {
+    try { return decodeURIComponent(value).toLowerCase(); } catch { return value.toLowerCase(); }
+  });
+
+  return !["username", "user"].includes(username) && !["password", "pass"].includes(password);
 }
 
 export function hasCloudinaryConfig() {

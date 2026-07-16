@@ -33,6 +33,7 @@ The interface currently uses representative operational data so it is useful bef
 
 - With `MONGODB_URI`: all reports, accounts, dispatch, marketplace, audit, and analytics data use MongoDB.
 - Without `MONGODB_URI`: anonymous reports and tracking use `data/runtime/reports.json`, while the environment-defined super administrator can sign in and manage that local queue. This makes local development operational immediately but is not a substitute for a managed production database.
+- Hosted production deployments require a real `MONGODB_URI`. Serverless application directories such as `/var/task` are read-only and the local JSON fallback is intentionally disabled in production.
 - Without Cloudinary: reports remain usable without photographs. Photo evidence activates automatically after the three Cloudinary values are supplied.
 - Google Maps JavaScript displays the location picker when its browser API is enabled. Reverse address lookup additionally requires the Geocoding API on the server key; coordinates remain usable if it is unavailable.
 
