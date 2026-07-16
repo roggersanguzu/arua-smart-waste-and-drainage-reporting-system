@@ -3,6 +3,7 @@
 import { ArrowLeft, BarChart3, Bell, ChevronDown, ClipboardCheck, Clock3, Droplets, FileText, Fuel, Gauge, LayoutDashboard, Leaf, MapPin, Menu, MoreHorizontal, RefreshCw, Search, ShieldCheck, Siren, Truck, UserCog, Users, Waves, Wrench, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { CenteredModal } from "@/components/centered-modal";
 import { ThemeToggle } from "@/components/theme-provider";
 
 type OpsTab = "command" | "reports" | "teams" | "fleet" | "analytics" | "users";
@@ -125,9 +126,9 @@ function UsersView() {
         <button type="button" disabled={busy || user._id === "local-super-admin"} onClick={() => void toggleUser(user)} title={user._id === "local-super-admin" ? "Managed through environment settings" : user.isActive ? "Suspend account" : "Activate account"} aria-label={`${user.isActive ? "Suspend" : "Activate"} ${user.name}`} className="grid h-8 w-8 place-items-center rounded-lg text-[#7c8f86] transition hover:bg-[#eaf3ee] disabled:cursor-not-allowed disabled:opacity-35"><MoreHorizontal size={16}/></button>
       </div>)}
     </div>
-    {open && <div className="fixed inset-0 z-[70] grid place-items-center bg-[#102a24]/55 p-3 backdrop-blur-sm" onMouseDown={() => setOpen(false)}>
-      <form onSubmit={createStaff} onMouseDown={(event) => event.stopPropagation()} className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-[22px] border border-white/20 bg-white p-5 shadow-2xl sm:p-6">
-        <div className="flex items-start justify-between"><div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-[#df6a3c]">Authorised access</p><h2 className="mt-1 text-xl font-semibold text-[#173f35]">Create a staff account</h2><p className="mt-1 text-[10px] text-[#7f8e87]">The staff member can sign in immediately using the password you provide.</p></div><button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid h-8 w-8 place-items-center rounded-lg bg-[#f0f4f2]"><X size={15}/></button></div>
+    {open && <CenteredModal close={() => setOpen(false)} labelledBy="create-staff-title">
+      <form onSubmit={createStaff} className="max-h-[calc(100dvh-1.5rem)] w-full max-w-xl overflow-y-auto rounded-[22px] border border-white/20 bg-white p-5 shadow-2xl sm:max-h-[calc(100dvh-2.5rem)] sm:p-6">
+        <div className="flex items-start justify-between"><div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-[#df6a3c]">Authorised access</p><h2 id="create-staff-title" className="mt-1 text-xl font-semibold text-[#173f35]">Create a staff account</h2><p className="mt-1 text-[10px] text-[#7f8e87]">The staff member can sign in immediately using the password you provide.</p></div><button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid h-8 w-8 place-items-center rounded-lg bg-[#f0f4f2]"><X size={15}/></button></div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <label className="text-[10px] font-bold text-[#557067]">Full name<input required value={form.name} onChange={(event) => setForm({...form,name:event.target.value})} className="input-style mt-1.5" placeholder="e.g. Grace Drasiku"/></label>
           <label className="text-[10px] font-bold text-[#557067]">Email address<input required type="email" value={form.email} onChange={(event) => setForm({...form,email:event.target.value})} className="input-style mt-1.5" placeholder="grace.drasiku@aruacity.go.ug"/></label>
@@ -139,7 +140,7 @@ function UsersView() {
         </div>
         <div className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setOpen(false)} className="h-9 rounded-xl border border-[#dce5e0] px-4 text-[10px] font-bold text-[#547067]">Cancel</button><button disabled={busy} type="submit" className="h-9 rounded-xl bg-[#173f35] px-5 text-[10px] font-bold text-white disabled:opacity-55">{busy ? "Creating…" : "Create account"}</button></div>
       </form>
-    </div>}
+    </CenteredModal>}
   </PanelTitle>;
 }
 function PanelTitle({ eyebrow,title,text,children }: {eyebrow:string;title:string;text:string;children:React.ReactNode}) { return <div className="animate-enter"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#de7040]">{eyebrow}</p><h1 className="mt-2 text-3xl font-semibold tracking-[-.045em] text-[#173f35]">{title}</h1><p className="mt-2 text-xs text-[#7c8c84]">{text}</p><div className="mt-7">{children}</div></div>; }

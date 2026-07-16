@@ -9,6 +9,7 @@ import {
   Waves, Wrench, X,
 } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { CenteredModal } from "@/components/centered-modal";
 import { ThemeToggle } from "@/components/theme-provider";
 
 type OpsTab="overview"|"queries"|"escalations"|"teams"|"fleet"|"recycling"|"analytics"|"users"|"audit"|"settings";
@@ -111,6 +112,6 @@ function GovernanceModule({summary,vehicles,teams,openTab}:{summary:Summary;vehi
 function reportsFor(summary:Summary,id:string){return summary.divisionCounts?.find(item=>item._id===id)?.count||0;}
 
 function PageTitle({eyebrow,title,text,children}:{eyebrow:string;title:string;text:string;children?:React.ReactNode}){return <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><p className="text-[8px] font-bold uppercase tracking-[.18em] text-[var(--accent)]">{eyebrow}</p><h1 className="display-type mt-2 text-2xl tracking-[-.035em] sm:text-3xl">{title}</h1><p className="mt-2 max-w-2xl text-[10px] leading-5 theme-muted">{text}</p></div>{children}</div>}
-function SimpleModal({title,eyebrow,close,children}:{title:string;eyebrow:string;close:()=>void;children:React.ReactNode}){return <div className="fixed inset-0 z-[80] grid place-items-center bg-[#0b251e]/55 p-3 backdrop-blur-sm" onMouseDown={close}><section onMouseDown={event=>event.stopPropagation()} className="theme-surface max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-[22px] border p-5 shadow-2xl"><div className="mb-5 flex items-start justify-between"><div><p className="text-[8px] font-bold uppercase tracking-[.17em] text-[var(--accent)]">{eyebrow}</p><h2 className="display-type mt-2 text-xl">{title}</h2></div><button onClick={close} className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--surface-2)]"><X size={14}/></button></div>{children}</section></div>}
+function SimpleModal({title,eyebrow,close,children}:{title:string;eyebrow:string;close:()=>void;children:React.ReactNode}){return <CenteredModal close={close} labelledBy="operations-modal-title"><section className="theme-surface max-h-[calc(100dvh-1.5rem)] w-full max-w-xl overflow-y-auto rounded-[22px] border p-5 shadow-2xl sm:max-h-[calc(100dvh-2.5rem)]"><div className="mb-5 flex items-start justify-between"><div><p className="text-[8px] font-bold uppercase tracking-[.17em] text-[var(--accent)]">{eyebrow}</p><h2 id="operations-modal-title" className="display-type mt-2 text-xl">{title}</h2></div><button onClick={close} aria-label="Close dialog" className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--surface-2)]"><X size={14}/></button></div>{children}</section></CenteredModal>}
 function Field({label,children}:{label:string;children:React.ReactNode}){return <label className="block text-[8px] font-bold theme-soft"><span className="mb-1.5 block">{label}</span>{children}</label>}
 function LoadingState(){return <div className="grid min-h-[60vh] place-items-center"><div className="text-center"><RefreshCw className="mx-auto animate-spin text-[var(--brand-2)]" size={24}/><p className="mt-3 text-[9px] theme-muted">Synchronizing the command dashboard</p></div></div>}

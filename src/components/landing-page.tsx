@@ -86,24 +86,25 @@ export function LandingPage() {
 
       <section id="main-content" className="relative border-b theme-line bg-[var(--brand)] text-white">
         <div className="absolute inset-0 soft-grid opacity-20" />
-        <div className="relative mx-auto grid min-h-[585px] max-w-[1440px] lg:grid-cols-[.92fr_1.08fr]">
-          <div className="relative z-10 flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-[max(48px,calc((100vw-1280px)/2))] lg:pr-8">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/12 bg-white/6 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.16em] text-[#d7e6e0]"><Sparkles size={12} className="text-[var(--accent-2)]" /> Arua&apos;s shared sanitation response platform</span>
-            <h1 className="display-type mt-5 max-w-[680px] text-[42px] leading-[1.02] tracking-[-.052em] sm:text-[56px] lg:text-[62px]">Report clearly.<br /><span className="text-[var(--accent-2)]">Respond decisively.</span></h1>
-            <p className="mt-5 max-w-[600px] text-sm leading-6 text-[#b5cbc2] sm:text-[15px] sm:leading-7">A direct, accountable channel connecting residents with Arua Central and Ayivu response teams. Early reporting helps stop blocked drains from becoming floods and unmanaged waste from becoming a public health risk.</p>
-            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
+        <div className="hero-orb pointer-events-none absolute -left-28 top-10 h-72 w-72 rounded-full bg-[#daf05b]/8 blur-3xl" />
+        <div className="relative mx-auto grid min-h-[610px] max-w-[1440px] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] xl:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)]">
+          <div className="relative z-10 flex min-w-0 flex-col justify-center px-5 py-14 sm:px-10 lg:pl-[max(48px,calc((100vw-1280px)/2))] lg:pr-10 xl:pr-16">
+            <span className="hero-reveal hero-delay-1 inline-flex w-fit items-center gap-2 rounded-full border border-white/12 bg-white/6 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.16em] text-[#d7e6e0]"><Sparkles size={12} className="text-[var(--accent-2)]" /> Arua&apos;s shared sanitation response platform</span>
+            <h1 className="hero-reveal hero-delay-2 display-type mt-6 max-w-[760px] text-[clamp(2.25rem,5.2vw,4.5rem)] leading-[.98] tracking-[-.048em]"><span className="block sm:whitespace-nowrap">Report clearly.</span><span className="mt-1 block text-[var(--accent-2)] sm:whitespace-nowrap">Respond decisively.</span></h1>
+            <p className="hero-reveal hero-delay-3 mt-6 max-w-[680px] text-[15px] leading-7 text-[#b5cbc2] sm:text-base sm:leading-7">A direct, accountable channel connecting residents with Arua Central and Ayivu response teams. Early reporting helps stop blocked drains from becoming floods and unmanaged waste from becoming a public health risk.</p>
+            <div className="hero-reveal hero-delay-4 mt-8 flex flex-col gap-2.5 sm:flex-row">
               <Link href="/report" className="focus-ring group flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-xs font-bold text-white shadow-[0_14px_32px_rgba(255,116,66,.24)] transition hover:-translate-y-0.5">Submit a public report <ArrowRight className="transition group-hover:translate-x-0.5" size={15} /></Link>
               <Link href="/track" className="focus-ring flex h-10 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/6 px-4 text-xs font-bold transition hover:bg-white/10"><MapPin size={15} /> Track by reference code</Link>
             </div>
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-medium text-[#a9c1b7]"><span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[var(--accent-2)]" /> No account required</span><span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[var(--accent-2)]" /> GPS-based assignment</span><span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[var(--accent-2)]" /> Private contact details</span></div>
+            <div className="hero-reveal hero-delay-5 mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-medium text-[#a9c1b7]"><span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[var(--accent-2)]" /> No account required</span><span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[var(--accent-2)]" /> GPS-based assignment</span><span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[var(--accent-2)]" /> Private contact details</span></div>
           </div>
 
-          <div className="relative min-h-[400px] overflow-hidden lg:min-h-[585px]">
-            <Image src="/images/arua-sanitation-hero-3d.png" alt="Arua sanitation crew clearing a drainage channel beside a municipal waste collection truck" fill priority sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-center" />
+          <div className="hero-image-enter relative min-h-[420px] overflow-hidden lg:min-h-[610px]">
+            <Image src="/images/arua-sanitation-hero-3d.png" alt="Arua sanitation crew clearing a drainage channel beside a municipal waste collection truck" fill priority sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover object-center" />
             <div className="absolute inset-0 bg-gradient-to-r from-[var(--brand)] via-[var(--brand)]/25 to-transparent lg:from-[var(--brand)] lg:via-transparent" />
             <div className="absolute inset-x-4 bottom-4 flex flex-col gap-2 sm:left-auto sm:right-5 sm:w-[330px]">
-              <div className="rounded-2xl border border-white/15 bg-[#102e26]/88 p-4 text-white shadow-2xl backdrop-blur-xl">
-                <div className="flex items-center gap-3"><span className="relative grid h-10 w-10 place-items-center rounded-xl bg-[#daf05b] text-[#173f35]"><Truck size={18} /><span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#102e26] bg-[#45c884]" /></span><span className="min-w-0 flex-1"><b className="block text-xs">Drainage Unit 02 responding</b><span className="mt-1 block truncate text-[9px] text-[#a8c1b7]">River Oli corridor, estimated arrival 8 min</span></span><span className="rounded-full bg-white/8 px-2 py-1 text-[8px] font-extrabold tracking-wider text-[#daf05b]">LIVE</span></div>
+              <div className="hero-response-card rounded-2xl border border-white/15 bg-[#102e26]/88 p-4 text-white shadow-2xl backdrop-blur-xl">
+                <div className="flex items-center gap-3"><span className="relative grid h-10 w-10 place-items-center rounded-xl bg-[#daf05b] text-[#173f35]"><Truck size={18} /><span className="hero-live-dot absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#102e26] bg-[#45c884]" /></span><span className="min-w-0 flex-1"><b className="block text-xs">Drainage Unit 02 responding</b><span className="mt-1 block truncate text-[9px] text-[#a8c1b7]">River Oli corridor, estimated arrival 8 min</span></span><span className="rounded-full bg-white/8 px-2 py-1 text-[8px] font-extrabold tracking-wider text-[#daf05b]">LIVE</span></div>
               </div>
             </div>
           </div>

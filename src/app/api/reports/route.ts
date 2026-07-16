@@ -3,7 +3,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { Report, type IReport } from "@/models/Report";
 import { createReportSchema } from "@/schemas/report";
 import { calculatePriority, makeTrackingCode } from "@/services/priority";
-import { getSession } from "@/lib/session";
+import { getSession, isMongoObjectId } from "@/lib/session";
 import { checkRateLimit, clientAddress } from "@/lib/rate-limit";
 import type { QueryFilter } from "mongoose";
 import { hasDatabaseConfig } from "@/lib/env";
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
     const trackingCode = makeTrackingCode();
     const report = await Report.create({
       trackingCode,
-      reporter: session?.userId,
+      reporter: session && isMongoObjectId(session.userId) ? session.userId : undefined,
       reporterSnapshot: { name: input.reporterName, phone: input.reporterPhone, email: input.reporterEmail || undefined },
       type: input.type,
       severity: input.severity,

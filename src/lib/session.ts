@@ -1,9 +1,14 @@
 import { cookies } from "next/headers";
 import { verifySessionToken } from "@/lib/auth";
+import { hasDatabaseConfig } from "@/lib/env";
 import { USER_ROLES } from "@/domain/arua";
 
 export type AppRole = (typeof USER_ROLES)[number];
 export type AppSession = { userId: string; role: AppRole; divisionId?: string };
+
+export function isMongoObjectId(value: string) {
+  return /^[a-f\d]{24}$/i.test(value);
+}
 
 export async function getSession(): Promise<AppSession | null> {
   const token = (await cookies()).get("arua_session")?.value;
@@ -11,6 +16,10 @@ export async function getSession(): Promise<AppSession | null> {
   try {
     const payload = await verifySessionToken(token);
     if (typeof payload.userId !== "string" || typeof payload.role !== "string") return null;
+    if (!USER_ROLES.includes(payload.role as AppRole)) return null;
+    // Local fallback sessions use UUIDs or the literal "local-super-admin".
+    // They must not reach MongoDB ObjectId fields after database mode is enabled.
+    if (hasDatabaseConfig() && !isMongoObjectId(payload.userId)) return null;
     return { userId: payload.userId, role: payload.role as AppRole, divisionId: typeof payload.divisionId === "string" ? payload.divisionId : undefined };
   } catch {
     return null;
